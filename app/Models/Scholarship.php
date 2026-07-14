@@ -16,4 +16,9 @@ class Scholarship extends Model
         'registration_end',
         'status'
     ];
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 }

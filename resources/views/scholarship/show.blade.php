@@ -63,7 +63,7 @@
 @if(Auth::check())
 
 <a
-href="{{ route('application.create') }}"
+href="{{ route('application.create',$scholarship->id) }}"
 class="btn btn-success">
 
 Ajukan Beasiswa

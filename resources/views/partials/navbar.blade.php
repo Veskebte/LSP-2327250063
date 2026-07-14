@@ -33,6 +33,16 @@
 
                 @auth
                     <li class="nav-item">
+                        <a
+                        class="nav-link"
+                        href="{{ route('application.index') }}">
+
+                        Status Pengajuan
+
+                        </a>
+
+                    </li>
+                    <li class="nav-item">
                         <span class="nav-link">
                             Halo, {{ Auth::user()->name }}
                         </span>

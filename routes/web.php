@@ -74,13 +74,24 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
+    Route::get(
+        '/applications',
+        [ApplicationController::class,'index']
+    )->name('application.index');
 
-    Route::get('/applications/create',
-        [ApplicationController::class,'create'])
-        ->name('application.create');
+    Route::get(
+        '/applications/{id}',
+        [ApplicationController::class,'show']
+    )->name('application.show');
 
-    Route::post('/applications',
-        [ApplicationController::class,'store'])
-        ->name('application.store');
+    
+    Route::get(
+        '/scholarships/{id}/apply',
+        [ApplicationController::class,'create']
+    )->name('application.create');
 
+    Route::post(
+        '/scholarships/{id}/apply',
+        [ApplicationController::class,'store']
+    )->name('application.store');
 });
