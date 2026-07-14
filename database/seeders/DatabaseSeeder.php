@@ -18,8 +18,14 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Agent A',
+            'email' => 'agentasch@gmail.com',
+            'password' => bcrypt('agent_a'),
+            'role' => 'admin',
+        ]);
+
+        $this->call([
+            ScholarshipSeeder::class,
         ]);
     }
 }
