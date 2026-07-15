@@ -18,6 +18,10 @@ return new class extends Migration
             $table->text('description');
             $table->decimal('minimum_gpa', 3, 2)->nullable();
             $table->integer('quota')->nullable();
+            $table->decimal('registration_fee',12,2)->default(0);
+            $table->string('bank_name',100)->nullable();
+            $table->string('account_number',50)->nullable();
+            $table->string('account_name',150)->nullable();
             $table->date('registration_start');
             $table->date('registration_end');
             $table->enum('status', ['open', 'closed'])->default('open');

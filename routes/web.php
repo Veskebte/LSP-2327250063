@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ScholarshipController;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\PaymentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,21 +22,20 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
-    // Login
+
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.process');
 
-    // Register
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
     Route::post('/register', [AuthController::class, 'register'])
         ->name('register.process');
-});
 
+});
 /*
 |--------------------------------------------------------------------------
 | User Sudah Login
@@ -84,7 +84,7 @@ Route::middleware('auth')->group(function () {
         [ApplicationController::class,'show']
     )->name('application.show');
 
-    
+
     Route::get(
         '/scholarships/{id}/apply',
         [ApplicationController::class,'create']
@@ -94,4 +94,23 @@ Route::middleware('auth')->group(function () {
         '/scholarships/{id}/apply',
         [ApplicationController::class,'store']
     )->name('application.store');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Payment
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/payments/{application}',
+        [PaymentController::class, 'create']
+    )->name('payment.create');
+
+    Route::post(
+        '/payments/{application}',
+        [PaymentController::class, 'store']
+    )->name('payment.store');
+
 });

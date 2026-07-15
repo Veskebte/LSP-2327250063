@@ -5,14 +5,24 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
+
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    public function showLogin()
-    {
-        return view('auth.login');
+    public function showLogin(Request $request)
+{
+    if ($request->filled('redirect')) {
+
+        session([
+            'url.intended' => $request->redirect
+        ]);
+
     }
+
+    return view('auth.login');
+}
 
     public function showRegister()
     {
@@ -35,18 +45,29 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        if (!Auth::attempt($request->validated())) {
+        $credentials = $request->validate([
 
-            return back()
-                ->withInput()
-                ->withErrors([
-                    'login' => 'Email atau password salah.'
-                ]);
+            'email' => 'required|email',
+
+            'password' => 'required',
+
+        ]);
+
+        if (Auth::attempt($credentials)) {
+
+            $request->session()->regenerate();
+
+            return redirect()->intended(
+                route('dashboard')
+            );
+
         }
 
-        $request->session()->regenerate();
-
-        return redirect()->route('dashboard');
+        return back()
+            ->withErrors([
+                'email' => 'Email atau Password salah.'
+            ])
+            ->onlyInput('email');
     }
 
     public function logout()

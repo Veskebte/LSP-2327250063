@@ -12,6 +12,10 @@ class Scholarship extends Model
         'description',
         'minimum_gpa',
         'quota',
+        'registration_fee',
+        'bank_name',
+        'account_number',
+        'account_name',
         'registration_start',
         'registration_end',
         'status'

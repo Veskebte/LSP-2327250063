@@ -36,9 +36,13 @@ class ApplicationController extends Controller
 
     public function show($id)
     {
-        $application = Application::with(['user', 'scholarship'])
-                        ->where('user_id', auth()->id())
-                        ->findOrFail($id);
+        $application = Application::with([
+            'user',
+            'scholarship',
+            'payment'
+        ])
+        ->where('user_id', auth()->id())
+        ->findOrFail($id);
 
         return view('application.show', compact('application'));
     }

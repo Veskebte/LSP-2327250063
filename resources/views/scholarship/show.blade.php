@@ -4,85 +4,180 @@
 
 @section('content')
 
-<div class="card">
+<div class="container">
 
-<div class="card-header">
+    <h2 class="mb-4">{{ $scholarship->title }}</h2>
 
-<h3>
+    <div class="card">
 
-{{ $scholarship->title }}
+        <div class="card-header bg-primary text-white">
 
-</h3>
+            Informasi Beasiswa
 
-</div>
+        </div>
 
-<div class="card-body">
+        <div class="card-body">
 
-<p>
+            <table class="table table-borderless">
 
-{{ $scholarship->description }}
+                <tr>
+                    <th width="250">Kategori</th>
+                    <td>{{ $scholarship->category }}</td>
+                </tr>
 
-</p>
+                <tr>
+                    <th>Deskripsi</th>
+                    <td>{{ $scholarship->description }}</td>
+                </tr>
 
-<p>
+                <tr>
+                    <th>Minimal IPK</th>
+                    <td>{{ $scholarship->minimum_gpa }}</td>
+                </tr>
 
-<strong>Kategori :</strong>
+                <tr>
+                    <th>Kuota</th>
+                    <td>{{ $scholarship->quota }} Orang</td>
+                </tr>
 
-{{ $scholarship->category }}
+                <tr>
+                    <th>Pendaftaran</th>
+                    <td>
+                        {{ \Carbon\Carbon::parse($scholarship->registration_start)->format('d M Y') }}
+                        -
+                        {{ \Carbon\Carbon::parse($scholarship->registration_end)->format('d M Y') }}
+                    </td>
+                </tr>
 
-</p>
+                <tr>
+                    <th>Status</th>
 
-<p>
+                    <td>
 
-<strong>IPK Minimal :</strong>
+                        @if($scholarship->status=="open")
 
-{{ $scholarship->minimum_gpa }}
+                            <span class="badge bg-success">
 
-</p>
+                                Dibuka
 
-<p>
+                            </span>
 
-<strong>Kuota :</strong>
+                        @else
 
-{{ $scholarship->quota }}
+                            <span class="badge bg-danger">
 
-</p>
+                                Ditutup
 
-<p>
+                            </span>
 
-<strong>Pendaftaran :</strong>
+                        @endif
 
-{{ $scholarship->registration_start }}
+                    </td>
 
--
+                </tr>
 
-{{ $scholarship->registration_end }}
+            </table>
 
-</p>
+        </div>
 
-@if(Auth::check())
+    </div>
 
-<a
-href="{{ route('application.create',$scholarship->id) }}"
-class="btn btn-success">
+    <div class="card mt-4">
 
-Ajukan Beasiswa
+        <div class="card-header bg-success text-white">
 
-</a>
+            Informasi Pembayaran
 
-@else
+        </div>
 
-<a
-href="{{ route('login') }}"
-class="btn btn-primary">
+        <div class="card-body">
 
-Login untuk Mengajukan
+            <table class="table table-borderless">
 
-</a>
+                <tr>
 
-@endif
+                    <th width="250">
 
-</div>
+                        Biaya Registrasi
+
+                    </th>
+
+                    <td>
+
+                        Rp {{ number_format($scholarship->registration_fee,0,',','.') }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Bank</th>
+
+                    <td>{{ $scholarship->bank_name }}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Nomor Rekening</th>
+
+                    <td>{{ $scholarship->account_number }}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Atas Nama</th>
+
+                    <td>{{ $scholarship->account_name }}</td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        @auth
+
+            @if($scholarship->status=="open")
+
+                <a
+                    href="{{ route('application.create',$scholarship->id) }}"
+                    class="btn btn-primary">
+
+                    Ajukan Beasiswa
+
+                </a>
+
+            @endif
+
+        @else
+
+
+        <a
+            href="{{ route('login') }}?redirect={{ urlencode(route('application.create',$scholarship->id)) }}"
+            class="btn btn-primary">
+
+            Login untuk Mengajukan
+
+        </a>
+
+        @endauth
+
+        <a
+            href="{{ route('dashboard') }}"
+            class="btn btn-secondary">
+
+            Kembali
+
+        </a>
+
+    </div>
 
 </div>
 

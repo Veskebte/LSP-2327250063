@@ -34,7 +34,6 @@ return new class extends Migration
             $table->timestamp('reviewed_at')->nullable();
             $table->foreignId('reviewed_by')
                 ->nullable()
-                ->after('reviewed_at')
                 ->constrained('users')
                 ->nullOnDelete();
             $table->timestamps();

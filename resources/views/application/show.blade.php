@@ -4,15 +4,33 @@
 
 @section('content')
 
-<div class="container">
+<div class="container py-4">
 
     <h2 class="mb-4">Detail Pengajuan Beasiswa</h2>
 
-    {{-- Status Pengajuan --}}
+    {{-- Pesan Success --}}
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- Pesan Error --}}
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    {{-- ========================= --}}
+    {{-- STATUS PENGAJUAN --}}
+    {{-- ========================= --}}
+
     @if($application->status == 'pending')
 
         <div class="alert alert-warning">
-            <strong>Status :</strong> Pengajuan Anda sedang diproses oleh Admin.
+            <strong>Status :</strong>
+            Pengajuan Anda sedang diproses oleh Admin.
         </div>
 
     @elseif($application->status == 'approved')
@@ -41,9 +59,9 @@
     @endif
 
 
-    {{-- ===================== --}}
-    {{-- Data Program --}}
-    {{-- ===================== --}}
+    {{-- ========================= --}}
+    {{-- INFORMASI BEASISWA --}}
+    {{-- ========================= --}}
 
     <div class="card mb-4">
 
@@ -58,13 +76,12 @@
             <table class="table table-borderless">
 
                 <tr>
-                    <th width="250">Nama Program</th>
+                    <th width="250">Program Beasiswa</th>
                     <td>{{ $application->scholarship->title }}</td>
                 </tr>
 
                 <tr>
-                    <th>Status Pengajuan</th>
-
+                    <th>Status</th>
                     <td>
 
                         @if($application->status == 'pending')
@@ -88,7 +105,6 @@
                         @endif
 
                     </td>
-
                 </tr>
 
             </table>
@@ -98,9 +114,9 @@
     </div>
 
 
-    {{-- ===================== --}}
-    {{-- Data Pendaftar --}}
-    {{-- ===================== --}}
+    {{-- ========================= --}}
+    {{-- DATA PENDAFTAR --}}
+    {{-- ========================= --}}
 
     <div class="card mb-4">
 
@@ -135,6 +151,11 @@
                 </tr>
 
                 <tr>
+                    <th>Nomor HP</th>
+                    <td>{{ $application->phone_number }}</td>
+                </tr>
+
+                <tr>
                     <th>Program Studi</th>
                     <td>{{ $application->study_program }}</td>
                 </tr>
@@ -161,9 +182,9 @@
     </div>
 
 
-    {{-- ===================== --}}
-    {{-- Dokumen --}}
-    {{-- ===================== --}}
+    {{-- ========================= --}}
+    {{-- DOKUMEN --}}
+    {{-- ========================= --}}
 
     <div class="card mb-4">
 
@@ -175,7 +196,7 @@
 
         <div class="card-body">
 
-            <table class="table">
+            <table class="table table-hover">
 
                 <thead>
 
@@ -183,7 +204,7 @@
 
                         <th>Dokumen</th>
 
-                        <th>Aksi</th>
+                        <th width="150">Aksi</th>
 
                     </tr>
 
@@ -202,7 +223,7 @@
                                 target="_blank"
                                 class="btn btn-primary btn-sm">
 
-                                Lihat Dokumen
+                                Lihat
 
                             </a>
 
@@ -221,7 +242,7 @@
                                 target="_blank"
                                 class="btn btn-primary btn-sm">
 
-                                Lihat Dokumen
+                                Lihat
 
                             </a>
 
@@ -240,7 +261,7 @@
                                 target="_blank"
                                 class="btn btn-primary btn-sm">
 
-                                Lihat Dokumen
+                                Lihat
 
                             </a>
 
@@ -257,29 +278,89 @@
     </div>
 
 
-    {{-- ===================== --}}
-    {{-- Tombol --}}
-    {{-- ===================== --}}
+    {{-- ========================= --}}
+    {{-- STATUS PEMBAYARAN --}}
+    {{-- ========================= --}}
+
+    @if($application->payment)
+
+    <div class="card mb-4">
+
+        <div class="card-header bg-secondary text-white">
+
+            <strong>Status Pembayaran</strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                <strong>Status :</strong>
+
+                @if($application->payment->status == 'pending')
+
+                    <span class="badge bg-warning text-dark">
+                        Menunggu Verifikasi
+                    </span>
+
+                @elseif($application->payment->status == 'verified')
+
+                    <span class="badge bg-success">
+                        Terverifikasi
+                    </span>
+
+                @elseif($application->payment->status == 'rejected')
+
+                    <span class="badge bg-danger">
+                        Ditolak
+                    </span>
+
+                @endif
+
+            </p>
+
+        </div>
+
+    </div>
+
+    @endif
+
+
+    {{-- ========================= --}}
+    {{-- TOMBOL --}}
+    {{-- ========================= --}}
 
     <div class="d-flex gap-2">
 
         @if($application->status == 'approved')
 
-            {{-- <a
-                href="{{ route('payment.create', $application->id) }}"
-                class="btn btn-success">
+            @if(!$application->payment)
 
-                Lanjut Pembayaran
+                <a
+                    href="{{ route('payment.create', $application->id) }}"
+                    class="btn btn-success">
 
-            </a> --}}
-            <button class="btn btn-success" disabled>
-                Menunggu Modul Pembayaran
-            </button>
+                    Lanjut Pembayaran
+
+                </a>
+
+            @else
+
+                <button
+                    class="btn btn-secondary"
+                    disabled>
+
+                    Bukti Pembayaran Sudah Dikirim
+
+                </button>
+
+            @endif
 
         @elseif($application->status == 'rejected')
 
             <a
-                href="{{ route('application.create', $application->scholarship_id) }}"
+                href="{{ route('application.create',$application->scholarship_id) }}"
                 class="btn btn-warning">
 
                 Ajukan Ulang
@@ -288,10 +369,9 @@
 
         @endif
 
-
         <a
             href="{{ route('application.index') }}"
-            class="btn btn-secondary">
+            class="btn btn-outline-secondary">
 
             Kembali
 
