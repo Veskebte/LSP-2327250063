@@ -18,12 +18,17 @@ class Payment extends Model
 
         'status',
 
-        'notes',
+        'rejection_reason',
 
     ];
 
     public function application()
     {
         return $this->belongsTo(Application::class);
+    }
+
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
     }
 }

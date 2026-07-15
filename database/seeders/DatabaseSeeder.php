@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'agentasch@gmail.com',
             'password' => bcrypt('agent_a'),
             'role' => 'admin',
+            'status' => 'approved',
         ]);
 
         $this->call([

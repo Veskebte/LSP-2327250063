@@ -212,6 +212,38 @@
         </div>
 
         <div class="card-body">
+            @if(session('error'))
+
+                <div class="alert alert-danger">
+
+                {{ session('error') }}
+
+                </div>
+
+                @endif
+
+                @if($application->payment &&
+                $application->payment->status=='rejected')
+
+                <div class="alert alert-warning">
+
+                Pembayaran sebelumnya ditolak.
+
+                <br><br>
+
+                <strong>Alasan:</strong>
+
+                <br>
+
+                {{ $application->payment->rejection_reason }}
+
+                <br><br>
+
+                Silakan upload ulang bukti pembayaran.
+
+                </div>
+
+            @endif
 
             <form
 

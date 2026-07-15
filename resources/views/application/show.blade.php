@@ -333,29 +333,69 @@
 
     <div class="d-flex gap-2">
 
-        @if($application->status == 'approved')
+        @if($application->status=='approved')
 
-            @if(!$application->payment)
+            <hr>
 
-                <a
-                    href="{{ route('payment.create', $application->id) }}"
-                    class="btn btn-success">
+                @if(!$application->payment)
 
-                    Lanjut Pembayaran
+                    <div class="alert alert-success">
 
-                </a>
+                        Selamat!
 
-            @else
+                        Pengajuan Anda diterima.
 
-                <button
-                    class="btn btn-secondary"
-                    disabled>
+                        Silakan melakukan pembayaran.
 
-                    Bukti Pembayaran Sudah Dikirim
+                    </div>
 
-                </button>
+                    <a
+                        href="{{ route('payment.create',$application->id) }}"
+                        class="btn btn-success">
 
-            @endif
+                        Lanjut Pembayaran
+
+                    </a>
+
+                @elseif($application->payment->status=='pending')
+
+                    <div class="alert alert-warning">
+
+                        Bukti pembayaran sedang diverifikasi Admin.
+
+                    </div>
+
+                @elseif($application->payment->status=='verified')
+
+                    <div class="alert alert-success">
+
+                        Pembayaran berhasil diverifikasi.
+
+                        Terima kasih.
+
+                    </div>
+
+                @elseif($application->payment->status=='rejected')
+
+                    <div class="alert alert-danger">
+
+                        <strong>Pembayaran Ditolak</strong>
+
+                        <br><br>
+
+                        {{ $application->payment->rejection_reason }}
+
+                    </div>
+
+                    <a
+                        href="{{ route('payment.create',$application->id) }}"
+                        class="btn btn-warning">
+
+                        Upload Ulang Bukti Pembayaran
+
+                    </a>
+
+                @endif
 
         @elseif($application->status == 'rejected')
 

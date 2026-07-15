@@ -11,27 +11,38 @@ class PaymentController extends Controller
     /**
      * Form pembayaran
      */
-    public function create(Application $application)
+    // public function create(Application $application)
+    // {
+    //     if ($application->status != 'approved') {
+
+    //         return redirect()
+    //             ->route('application.show', $application->id)
+    //             ->with(
+    //                 'error',
+    //                 'Pengajuan Anda belum disetujui.'
+    //             );
+    //     }
+
+    //     if ($application->payment) {
+
+    //         return redirect()
+    //             ->route('application.show', $application->id)
+    //             ->with(
+    //                 'success',
+    //                 'Pembayaran sudah pernah dikirim.'
+    //             );
+    //     }
+
+    //     return view(
+    //         'payment.create',
+    //         compact('application')
+    //     );
+    // }
+
+    public function create($applicationId)
     {
-        if ($application->status != 'approved') {
-
-            return redirect()
-                ->route('application.show', $application->id)
-                ->with(
-                    'error',
-                    'Pengajuan Anda belum disetujui.'
-                );
-        }
-
-        if ($application->payment) {
-
-            return redirect()
-                ->route('application.show', $application->id)
-                ->with(
-                    'success',
-                    'Pembayaran sudah pernah dikirim.'
-                );
-        }
+        $application = Application::with('payment')
+            ->findOrFail($applicationId);
 
         return view(
             'payment.create',
@@ -42,45 +53,84 @@ class PaymentController extends Controller
     /**
      * Simpan pembayaran
      */
-    public function store(Request $request, Application $application)
+    public function store(Request $request, $applicationId)
     {
         $request->validate([
-
-            'payment_proof' => 'required|mimes:pdf|max:1024',
-
-        ], [
-
-            'payment_proof.required' => 'Silakan upload bukti pembayaran.',
-
-            'payment_proof.mimes' => 'Bukti pembayaran harus berupa file PDF.',
-
-            'payment_proof.max' => 'Ukuran file maksimal 1 MB.',
-
+            'payment_date' => 'required|date',
+            'amount' => 'required|numeric|min:0',
+            'proof_file' => 'required|mimes:pdf,jpg,jpeg,png|max:2048',
         ]);
 
-        $proof = $request
-                    ->file('payment_proof')
-                    ->store('payments', 'public');
+        $application = Application::findOrFail($applicationId);
 
-        Payment::create([
+        $proof = $request->file('proof_file')
+            ->store('payments','public');
 
-            'application_id' => $application->id,
+        $payment = Payment::where(
+            'application_id',
+            $application->id
+        )->first();
 
-            'amount' => $application->scholarship->registration_fee,
+        if($payment){
 
-            'payment_date' => now(),
+            if($payment->status == 'verified'){
 
-            'payment_proof' => $proof,
+                return back()->with(
+                    'error',
+                    'Pembayaran sudah diverifikasi.'
+                );
 
-            'status' => 'pending',
+            }
 
-        ]);
+            if($payment->status == 'pending'){
+
+                return back()->with(
+                    'error',
+                    'Pembayaran sedang diverifikasi.'
+                );
+
+            }
+
+            $payment->update([
+
+                'payment_date'=>$request->payment_date,
+
+                'amount'=>$request->amount,
+
+                'proof_file'=>$proof,
+
+                'status'=>'pending',
+
+                'rejection_reason'=>null
+
+            ]);
+
+        }else{
+
+            Payment::create([
+
+                'application_id'=>$application->id,
+
+                'payment_date'=>$request->payment_date,
+
+                'amount'=>$request->amount,
+
+                'proof_file'=>$proof,
+
+                'status'=>'pending'
+
+            ]);
+
+        }
 
         return redirect()
-            ->route('application.show', $application->id)
+            ->route(
+                'application.show',
+                $application->id
+            )
             ->with(
                 'success',
-                'Bukti pembayaran berhasil dikirim dan sedang menunggu verifikasi Admin.'
+                'Bukti pembayaran berhasil dikirim.'
             );
     }
 }

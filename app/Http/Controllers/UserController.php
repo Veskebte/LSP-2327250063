@@ -6,34 +6,40 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 class UserController extends Controller
 {
-    public function index() {
-        $users = User::all();
-        return view("user.index")->with("user", $users);
+    public function index()
+    {
+        $users = User::latest()->paginate(10);
+
+        return view(
+            'admin.users.index',
+            compact('users')
+        );
     }
 
-    public function home() {
-        $users = User::all();
-        return view("user.index")->with("user", $users);
+    public function updateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:pending,approved,rejected'
+        ]);
+
+        $user = User::findOrFail($id);
+
+        $user->status = $request->status;
+
+        $user->save();
+
+        return redirect()
+            ->route('admin.users.show', $id)
+            ->with('success', 'Status akun berhasil diperbarui.');
     }
 
-    public function about() {
-        $users = User::all();
-        return view("user.about")->with("user", $users);
-    }
-    public function service() {
-        $users = User::all();
-        return view("user.service")->with("user", $users);
-    }
-    public function book() {
-        $users = User::all();
-        return view("user.book")->with("user", $users);
-    }
+    public function show($id)
+    {
+        $user = User::findOrFail($id);
 
-    public function check_form(User $user) {
-        if(Auth::check()){
-            return view('user.index');
-
-        }
-        return redirect()->route('login');
+        return view(
+            'admin.users.show',
+            compact('user')
+        );
     }
 }

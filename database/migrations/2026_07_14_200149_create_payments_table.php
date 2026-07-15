@@ -29,7 +29,7 @@ return new class extends Migration
                 'rejected'
             ])->default('pending');
 
-            $table->text('notes')->nullable();
+            $table->text('rejection_reason')->nullable();
             $table->timestamps();
         });
     }

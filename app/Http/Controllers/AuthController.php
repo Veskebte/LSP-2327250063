@@ -36,6 +36,7 @@ class AuthController extends Controller
             'email' => $request->email,
             'password' => $request->password, // otomatis di-hash karena cast 'hashed'
             'role' => 'user',
+            'status' => 'pending',
         ]);
 
         return redirect()
@@ -45,29 +46,41 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        $credentials = $request->validate([
+        $credentials = $request->validated();
 
-            'email' => 'required|email',
+        $user = User::where('email', $request->email)->first();
 
-            'password' => 'required',
-
-        ]);
-
-        if (Auth::attempt($credentials)) {
-
-            $request->session()->regenerate();
-
-            return redirect()->intended(
-                route('dashboard')
-            );
-
+        if (!$user) {
+            return back()->withErrors([
+                'email' => 'Email tidak ditemukan.'
+            ]);
         }
 
-        return back()
-            ->withErrors([
+        if ($user->status == 'pending') {
+            return back()->withErrors([
+                'email' => 'Akun Anda masih menunggu verifikasi Admin.'
+            ]);
+        }
+
+        if ($user->status == 'rejected') {
+            return back()->withErrors([
+                'email' => 'Akun Anda ditolak Admin.'
+            ]);
+        }
+
+        if (!Auth::attempt($credentials)) {
+            return back()->withErrors([
                 'email' => 'Email atau Password salah.'
-            ])
-            ->onlyInput('email');
+            ]);
+        }
+
+        $request->session()->regenerate();
+
+        if (auth()->user()->role == 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('dashboard');
     }
 
     public function logout()

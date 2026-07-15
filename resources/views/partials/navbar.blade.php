@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('dashboard') }}">
-            Beasiswa
+        <a class="navbar-brand" href="{{ route('scholarships.index') }}">
+            A Scholarship Pr.
         </a>
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
