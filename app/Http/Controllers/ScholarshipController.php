@@ -13,31 +13,16 @@ class ScholarshipController extends Controller
      */
     public function index()
     {
-        $scholarships = Scholarship::latest()->get();
 
-        $announcements = Announcement::where(
-                'status',
-                'published'
-            )
-            ->latest()
-            ->take(3)
-            ->get();
+        $scholarships = Scholarship::latest()
+            ->paginate(9);
 
-        if (auth()->check() && auth()->user()->role == 'admin') {
-
-            return view(
-                'admin.scholarships.index',
-                compact('scholarships')
-            );
-        }
 
         return view(
             'scholarship.index',
-            compact(
-                'scholarships',
-                'announcements'
-            )
+            compact('scholarships')
         );
+
     }
 
     /**

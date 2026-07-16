@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Scholarship;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ScholarshipController extends Controller
 {
@@ -40,7 +41,9 @@ class ScholarshipController extends Controller
 
             'title' => 'required|max:255',
 
-            'category' => 'required',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+
+            'category' => 'required|in:full-scholarship,partial-scholarship',
 
             'description' => 'required',
 
@@ -50,11 +53,11 @@ class ScholarshipController extends Controller
 
             'registration_fee' => 'required|numeric|min:0',
 
-            'bank_name' => 'required|max:100',
+            'bank_name' => 'nullable|max:100',
 
-            'account_number' => 'required|max:50',
+            'account_number' => 'nullable|max:50',
 
-            'account_name' => 'required|max:150',
+            'account_name' => 'nullable|max:150',
 
             'registration_start' => 'required|date',
 
@@ -64,7 +67,45 @@ class ScholarshipController extends Controller
 
         ]);
 
-        Scholarship::create($request->all());
+        $thumbnail = null;
+
+        if ($request->hasFile('thumbnail')) {
+
+            $thumbnail = $request
+                ->file('thumbnail')
+                ->store('scholarships', 'public');
+
+        }
+
+        Scholarship::create([
+
+            'title' => $request->title,
+
+            'thumbnail' => $thumbnail,
+
+            'category' => $request->category,
+
+            'description' => $request->description,
+
+            'minimum_gpa' => $request->minimum_gpa,
+
+            'quota' => $request->quota,
+
+            'registration_fee' => $request->registration_fee,
+
+            'bank_name' => $request->bank_name,
+
+            'account_number' => $request->account_number,
+
+            'account_name' => $request->account_name,
+
+            'registration_start' => $request->registration_start,
+
+            'registration_end' => $request->registration_end,
+
+            'status' => $request->status,
+
+        ]);
 
         return redirect()
             ->route('admin.scholarships.index')
@@ -111,7 +152,9 @@ class ScholarshipController extends Controller
 
             'title' => 'required|max:255',
 
-            'category' => 'required',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+
+            'category' => 'required|in:full-scholarship,partial-scholarship',
 
             'description' => 'required',
 
@@ -121,11 +164,11 @@ class ScholarshipController extends Controller
 
             'registration_fee' => 'required|numeric|min:0',
 
-            'bank_name' => 'required|max:100',
+            'bank_name' => 'nullable|max:100',
 
-            'account_number' => 'required|max:50',
+            'account_number' => 'nullable|max:50',
 
-            'account_name' => 'required|max:150',
+            'account_name' => 'nullable|max:150',
 
             'registration_start' => 'required|date',
 
@@ -135,7 +178,46 @@ class ScholarshipController extends Controller
 
         ]);
 
-        $scholarship->update($request->all());
+        if ($request->hasFile('thumbnail')) {
+
+            if ($scholarship->thumbnail) {
+
+                Storage::disk('public')
+                    ->delete($scholarship->thumbnail);
+
+            }
+
+            $scholarship->thumbnail = $request
+                ->file('thumbnail')
+                ->store('scholarships', 'public');
+
+        }
+
+        $scholarship->title = $request->title;
+
+        $scholarship->category = $request->category;
+
+        $scholarship->description = $request->description;
+
+        $scholarship->minimum_gpa = $request->minimum_gpa;
+
+        $scholarship->quota = $request->quota;
+
+        $scholarship->registration_fee = $request->registration_fee;
+
+        $scholarship->bank_name = $request->bank_name;
+
+        $scholarship->account_number = $request->account_number;
+
+        $scholarship->account_name = $request->account_name;
+
+        $scholarship->registration_start = $request->registration_start;
+
+        $scholarship->registration_end = $request->registration_end;
+
+        $scholarship->status = $request->status;
+
+        $scholarship->save();
 
         return redirect()
             ->route('admin.scholarships.index')
@@ -150,7 +232,16 @@ class ScholarshipController extends Controller
      */
     public function destroy($id)
     {
-        Scholarship::findOrFail($id)->delete();
+        $scholarship = Scholarship::findOrFail($id);
+
+        if ($scholarship->thumbnail) {
+
+            Storage::disk('public')
+                ->delete($scholarship->thumbnail);
+
+        }
+
+        $scholarship->delete();
 
         return redirect()
             ->route('admin.scholarships.index')

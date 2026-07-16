@@ -10,22 +10,17 @@ class AnnouncementController extends Controller
 {
     public function index()
     {
-        $scholarships = Scholarship::latest()->get();
-
         $announcements = Announcement::where(
-                'status',
-                'published'
-            )
-            ->latest()
-            ->take(3)
-            ->get();
+            'status',
+            'published'
+        )
+        ->latest()
+        ->paginate(10);
+
 
         return view(
-            'scholarship.index',
-            compact(
-                'scholarships',
-                'announcements'
-            )
+            'announcements.index',
+            compact('announcements')
         );
     }
 

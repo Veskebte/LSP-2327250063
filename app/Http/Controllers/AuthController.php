@@ -80,7 +80,7 @@ class AuthController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('dashboard');
+        return redirect()->route('home');
     }
 
     public function logout()
@@ -91,6 +91,6 @@ class AuthController extends Controller
 
         request()->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('home');
     }
 }

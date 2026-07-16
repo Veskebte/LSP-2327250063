@@ -120,7 +120,10 @@ class ApplicationController extends Controller
         ]);
 
         return redirect()
-            ->route('dashboard')
-            ->with('success','Pengajuan berhasil dikirim.');
+        ->route('application.index')
+        ->with(
+            'success',
+            'Pengajuan berhasil dikirim. Anda dapat memantau status pengajuan pada halaman ini.'
+        );
     }
 }

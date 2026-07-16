@@ -8,6 +8,7 @@ class Scholarship extends Model
 {
     protected $fillable = [
         'title',
+        'thumbnail',
         'category',
         'description',
         'minimum_gpa',

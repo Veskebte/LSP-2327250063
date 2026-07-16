@@ -26,9 +26,4 @@ class Payment extends Model
     {
         return $this->belongsTo(Application::class);
     }
-
-    public function payment()
-    {
-        return $this->hasOne(Payment::class);
-    }
 }

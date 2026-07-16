@@ -1,103 +1,128 @@
 @extends('layouts.master')
 
-@section('title','Status Pengajuan')
+@section('title', 'Status Pengajuan')
 
 @section('content')
 
-<h2>Status Pengajuan Beasiswa</h2>
+    <div class="container-fluid py-4 px-4">
 
-<table class="table table-bordered">
+        <h2 class="mb-4 fw-bold">
 
-<thead>
+            Status Pengajuan Beasiswa
 
-<tr>
+        </h2>
 
-<th>No</th>
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show">
 
-<th>Beasiswa</th>
+                {{ session('success') }}
 
-<th>Tanggal</th>
+                <button class="btn-close" data-bs-dismiss="alert">
+                </button>
 
-<th>Status</th>
+            </div>
+        @endif
 
-<th>Aksi</th>
+        <div class="table-responsive">
 
-</tr>
+            <table class="table table-hover align-middle">
 
-</thead>
+                <thead class="table-light">
 
-<tbody>
+                    <tr>
 
-@forelse($applications as $index => $application)
+                        <th width="70">No</th>
 
-<tr>
+                        <th>Beasiswa</th>
 
-<td>{{ $index+1 }}</td>
+                        <th width="180">Tanggal</th>
 
-<td>{{ $application->scholarship->title }}</td>
+                        <th width="150">Status</th>
 
-<td>{{ $application->created_at->format('d M Y') }}</td>
+                        <th width="120">Aksi</th>
 
-<td>
+                    </tr>
 
-@if($application->status=="pending")
+                </thead>
 
-<span class="badge bg-warning">
+                <tbody>
 
-Pending
+                    @forelse($applications as $application)
+                        <tr>
 
-</span>
+                            <td>{{ $loop->iteration }}</td>
 
-@elseif($application->status=="approved")
+                            <td>
 
-<span class="badge bg-success">
+                                <strong>
 
-Diterima
+                                    {{ $application->scholarship->title }}
 
-</span>
+                                </strong>
 
-@else
+                            </td>
 
-<span class="badge bg-danger">
+                            <td>
 
-Ditolak
+                                {{ $application->created_at->format('d M Y') }}
 
-</span>
+                            </td>
 
-@endif
+                            <td>
 
-</td>
+                                @if ($application->status == 'pending')
+                                    <span class="badge bg-warning text-dark">
 
-<td>
+                                        Pending
 
-<a
-href="{{ route('application.show',$application->id) }}"
-class="btn btn-primary btn-sm">
+                                    </span>
+                                @elseif($application->status == 'approved')
+                                    <span class="badge bg-success">
 
-Detail
+                                        Approved
 
-</a>
+                                    </span>
+                                @else
+                                    <span class="badge bg-danger">
 
-</td>
+                                        Rejected
 
-</tr>
+                                    </span>
+                                @endif
 
-@empty
+                            </td>
 
-<tr>
+                            <td>
 
-<td colspan="5" class="text-center">
+                                <a href="{{ route('application.show', $application->id) }}" class="btn btn-sm btn-primary">
 
-Belum ada pengajuan.
+                                    Detail
 
-</td>
+                                </a>
 
-</tr>
+                            </td>
 
-@endforelse
+                        </tr>
 
-</tbody>
+                    @empty
 
-</table>
+                        <tr>
+
+                            <td colspan="5" class="text-center py-5">
+
+                                Belum ada pengajuan.
+
+                            </td>
+
+                        </tr>
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 @endsection

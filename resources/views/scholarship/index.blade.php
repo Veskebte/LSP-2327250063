@@ -1,161 +1,135 @@
 @extends('layouts.master')
 
-@section('title','Dashboard')
+@section('title', 'Dashboard')
 
 @section('content')
 
-<div class="container">
+    <div class="container py-5">
 
-<h2 class="mb-4">
+        <div class="text-center mb-5">
 
-Daftar Program Beasiswa
+            <h2 class="fw-bold">
 
-</h2>
+                Program Beasiswa
 
-<div class="row">
+            </h2>
 
-@forelse($scholarships as $scholarship)
+            <p class="text-muted">
 
-<div class="col-md-4 mb-4">
+                Temukan berbagai program beasiswa yang tersedia dan pilih yang paling sesuai dengan kebutuhanmu.
 
-<div class="card shadow h-100">
+            </p>
 
-<div class="card-body">
+        </div>
 
-<h4>
+        <div class="row g-4">
 
-{{ $scholarship->title }}
+            @forelse($scholarships as $scholarship)
+                <div class="col-lg-4 col-md-6">
 
-</h4>
+                    <div class="card scholarship-card h-100">
 
-<p>
+                        @if ($scholarship->thumbnail)
+                            <img src="{{ asset('storage/' . $scholarship->thumbnail) }}" class="card-img-top scholarship-image">
+                        @else
+                            <img src="{{ asset('images/default-scholarship.jpg') }}" class="card-img-top scholarship-image">
+                        @endif
 
-{{ \Illuminate\Support\Str::limit($scholarship->description,100) }}
+                        <div class="card-body">
 
-</p>
+                            @if ($scholarship->category == 'full-scholarship')
+                                <span class="badge bg-primary mb-3">
 
-<p>
+                                    Full Scholarship
 
-<strong>Kuota :</strong>
+                                </span>
+                            @else
+                                <span class="badge bg-success mb-3">
 
-{{ $scholarship->quota }}
+                                    Partial Scholarship
 
-</p>
+                                </span>
+                            @endif
 
-<p>
+                            <h5 class="fw-bold">
 
-<strong>IPK Minimal :</strong>
+                                {{ $scholarship->title }}
 
-{{ $scholarship->minimum_gpa }}
+                            </h5>
 
-</p>
+                            <p class="text-muted">
 
-<p>
+                                {{ \Illuminate\Support\Str::limit($scholarship->description, 100) }}
 
-<strong>Status :</strong>
+                            </p>
 
-@if($scholarship->status=='open')
+                            <div class="mb-3">
 
-<span class="badge bg-success">
+                                <div>
 
-Dibuka
+                                    <i class="fa-solid fa-graduation-cap text-primary"></i>
 
-</span>
+                                    IPK Minimal :
+                                    <strong>{{ $scholarship->minimum_gpa }}</strong>
 
-@else
+                                </div>
 
-<span class="badge bg-danger">
+                                <div>
 
-Ditutup
+                                    <i class="fa-solid fa-users text-success"></i>
 
-</span>
+                                    Kuota :
+                                    <strong>{{ $scholarship->quota }}</strong>
 
-@endif
+                                </div>
 
-</p>
+                            </div>
 
-<a
-href="{{ route('scholarships.show',$scholarship->id) }}"
-class="btn btn-primary">
+                            @if ($scholarship->status == 'open')
+                                <span class="badge bg-success">
 
-Detail
+                                    Pendaftaran Dibuka
 
-</a>
+                                </span>
+                            @else
+                                <span class="badge bg-danger">
 
-</div>
+                                    Pendaftaran Ditutup
 
-</div>
+                                </span>
+                            @endif
 
-</div>
+                        </div>
 
-@empty
+                        <div class="card-footer bg-white border-0">
 
-<div class="alert alert-warning">
+                            <a href="{{ route('scholarships.show', $scholarship->id) }}" class="btn btn-primary w-100">
 
-Belum ada program beasiswa.
+                                Lihat Detail
 
-</div>
+                            </a>
 
-@endforelse
+                        </div>
 
-</div>
+                    </div>
 
-<hr class="my-5">
+                </div>
 
-<h2 class="mb-4">
+            @empty
 
-Pengumuman Terbaru
+                <div class="col-12">
 
-</h2>
+                    <div class="alert alert-warning text-center">
 
-@forelse($announcements as $announcement)
+                        Belum ada program beasiswa.
 
-<div class="card mb-3 shadow-sm">
+                    </div>
 
-<div class="card-body">
+                </div>
+            @endforelse
 
-<h4>
+        </div>
 
-{{ $announcement->title }}
-
-</h4>
-
-<p class="text-muted">
-
-{{ $announcement->published_at
-    ? $announcement->published_at->format('d F Y')
-    : '-' }}
-
-</p>
-
-<p>
-
-{{ \Illuminate\Support\Str::limit($announcement->content,150) }}
-
-</p>
-
-<a
-href="{{ route('announcements.show',$announcement->id) }}"
-class="btn btn-outline-primary">
-
-Baca Selengkapnya
-
-</a>
-
-</div>
-
-</div>
-
-@empty
-
-<div class="alert alert-info">
-
-Belum ada pengumuman.
-
-</div>
-
-@endforelse
-
-</div>
+    </div>
 
 @endsection

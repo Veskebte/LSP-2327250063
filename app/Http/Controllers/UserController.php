@@ -10,10 +10,13 @@ class UserController extends Controller
     {
         $users = User::latest()->paginate(10);
 
+        // dd($users);
+
         return view(
             'admin.users.index',
             compact('users')
         );
+
     }
 
     public function updateStatus(Request $request, $id)

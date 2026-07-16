@@ -9,6 +9,7 @@ use App\Http\Controllers\ScholarshipController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\HomeController;
 
 use App\Http\Controllers\Admin\ScholarshipController as AdminScholarshipController;
 use App\Http\Controllers\Admin\ApplicationController as AdminApplicationController;
@@ -20,10 +21,8 @@ use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementContro
 | Homepage
 |--------------------------------------------------------------------------
 */
-
-Route::get('/', function () {
-    return redirect()->route('scholarships.index');
-});
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 /*
 |--------------------------------------------------------------------------

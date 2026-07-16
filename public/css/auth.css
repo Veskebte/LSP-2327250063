@@ -1,0 +1,88 @@
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.35)
+    ),
+    url('/images/login-bg.png');
+    background-size:cover;
+    background-position:center;
+
+}
+
+/* Wrapper */
+.auth-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+
+
+/* Card */
+.auth-card{
+    width:100%;
+    max-width:380px;
+    background:rgba(255,255,255,.96);
+    padding:28px;
+    border-radius:20px;
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.15);
+}
+
+
+
+/* Logo */
+.auth-card h2{
+    font-size:28px;
+    letter-spacing:.5px;
+}
+
+
+
+/* Deskripsi */
+.auth-card p{
+    font-size:14px;
+}
+
+/* Label */
+.form-label{
+    font-size:14px;
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+/* Input */
+.form-control{
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:14px;
+}
+
+/* Tombol */
+.btn-primary{
+    background:#2563eb;
+    border:none;
+    font-size:15px;
+    padding:11px;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+
+
+/* Link bawah */
+.auth-card small{
+    font-size:13px;
+}
+
+/* Alert */
+.alert{
+    font-size:13px;
+    padding:10px;
+}
